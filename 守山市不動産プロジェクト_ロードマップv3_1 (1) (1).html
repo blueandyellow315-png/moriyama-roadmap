@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>守山市 不動産プロジェクト ロードマップ ver.3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f15;
+    --bg2: #12141c;
+    --surface: #1a1d27;
+    --surface2: #1f2230;
+    --border: #2a2d3a;
+    --trackA: #e8a045;
+    --trackA-dim: #3a2f1d;
+    --trackB: #5b8dd9;
+    --trackB-dim: #1d2738;
+    --trackC: #6fcf97;
+    --trackC-dim: #1d3027;
+    --trackD: #b88de0;
+    --trackD-dim: #2a213a;
+    --danger: #eb5757;
+    --text: #e8e9ed;
+    --muted: #8b8fa8;
+    --faint: #5a5e74;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:
+      radial-gradient(ellipse at top, #161922 0%, var(--bg) 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    padding: 40px 16px 80px;
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header {
+    text-align: center;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  header .kicker {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.45em;
+    color: var(--trackA);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-left: 0.45em;
+  }
+  header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    background: linear-gradient(120deg, #fff 20%, var(--trackA) 120%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .flow-line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: rgba(26,29,39,0.6);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 22px;
+  }
+  .flow-line b { color: var(--text); font-weight: 500; }
+  .flow-line .arrow { color: var(--trackA); }
+
+  .meta-row {
+    display: flex; justify-content: center; gap: 22px;
+    margin-top: 16px; flex-wrap: wrap;
+    font-size: 0.72rem; color: var(--faint);
+    letter-spacing: 0.05em;
+  }
+  .meta-row span b { color: var(--muted); font-weight: 500; }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center;
+    margin: 26px 0 36px;
+    font-size: 0.72rem; color: var(--muted);
+  }
+  .legend i {
+    display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+    margin-right: 6px; vertical-align: middle;
+  }
+
+  /* ---------- Track section ---------- */
+  .track {
+    border-radius: 16px;
+    margin-bottom: 26px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+    box-shadow: 0 12px 40px -18px rgba(0,0,0,0.8);
+  }
+  .track-head {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 22px;
+    border-left: 5px solid var(--clr, var(--trackA));
+  }
+  .track-head .tag {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600; font-size: 0.78rem; letter-spacing: 0.12em;
+    color: var(--clr); padding: 4px 12px; border-radius: 6px;
+    background: var(--clrdim); white-space: nowrap;
+  }
+  .track-head h2 {
+    font-size: 0.98rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .track-head .when {
+    margin-left: auto; font-family:'Oswald',sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.08em; color: var(--faint);
+    border: 1px solid var(--border); padding: 3px 11px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .steps { padding: 6px 18px 20px; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 14px;
+    padding: 15px 8px 15px 4px;
+    border-bottom: 1px dashed var(--border);
+    position: relative;
+  }
+  .step:last-child { border-bottom: none; }
+
+  .step .node {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600; font-size: 0.7rem;
+    color: var(--clr);
+    border: 1.5px solid var(--clr);
+    border-radius: 8px;
+    height: 34px; display: flex; align-items: center; justify-content: center;
+    background: var(--clrdim);
+  }
+  .step-body h3 {
+    font-size: 0.9rem; font-weight: 700; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  }
+  .step-body p {
+    font-size: 0.8rem; color: var(--muted); margin: 3px 0;
+  }
+  .step-body ul { margin: 5px 0 0; padding-left: 16px; }
+  .step-body li { font-size: 0.78rem; color: var(--muted); margin: 3px 0; }
+  .step-body li::marker { color: var(--clr); }
+
+  .pill {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em;
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .p-now   { background: #4a1d1d; color: #ff8f8f; }
+  .p-soon  { background: #4a3f1a; color: #ffd56b; }
+  .p-wait  { background: #1d3340; color: #7cc4e0; }
+  .p-future{ background: #2a2d3a; color: #a8adc4; }
+  .p-done  { background: #1d4029; color: #7fdfa0; }
+
+  .note {
+    margin: 4px 18px 18px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    border-left: 3px solid var(--clr);
+    background: var(--clrdim);
+    color: var(--text);
+  }
+  .note.warn { border-left-color: var(--danger); background: #2a1818; color:#ffc9c9; }
+  .note b { color: #fff; }
+
+  .connector {
+    text-align: center; color: var(--faint);
+    font-size: 1.3rem; margin: -8px 0 18px; line-height: 1;
+  }
+
+  /* ---------- Diagram box ---------- */
+  .diagram {
+    margin: 16px 18px 6px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #0f1118;
+  }
+  .diagram .dtitle {
+    font-size: 0.72rem; color: var(--trackC); letter-spacing: 0.08em;
+    margin-bottom: 12px; font-weight: 700;
+  }
+  .land {
+    display: flex; align-items: stretch; gap: 0; flex-wrap: wrap;
+    font-size: 0.62rem; text-align: center;
+    border-radius: 8px; overflow: hidden;
+  }
+  .land div {
+    padding: 12px 6px; flex: 1 1 auto; min-width: 64px;
+    display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    line-height: 1.3;
+  }
+  .land .lbl { font-size: 0.56rem; color: var(--faint); letter-spacing: 0.04em; }
+  .land .val { font-weight: 700; color: var(--text); font-size: 0.66rem; }
+  .l-neighbor { background: #241c16; }
+  .l-stake    { background: #1d3340; }
+  .l-empty    { background: #2a2616; }
+  .l-fence    { background: #1d3027; }
+  .l-garden   { background: #16241a; }
+  .l-house    { background: #2a213a; }
+
+  /* ---------- Money compare ---------- */
+  .money {
+    margin: 16px 18px 6px;
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  }
+  .money table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+  .money th, .money td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .money th { background: #0f1118; color: var(--muted); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.05em; }
+  .money td.hi { color: var(--trackC); font-weight: 700; }
+  .money tr:last-child td { border-bottom: none; }
+
+  /* ---------- Footer cards ---------- */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card h4 {
+    font-size: 0.8rem; letter-spacing: 0.04em; margin-bottom: 11px;
+    color: var(--trackA); display:flex; align-items:center; gap:8px;
+  }
+  .card.contacts h4 { color: var(--trackB); }
+  .card ul { list-style: none; }
+  .card li { font-size: 0.76rem; color: var(--muted); padding: 5px 0; border-bottom: 1px dashed var(--border); }
+  .card li:last-child { border-bottom: none; }
+  .card li b { color: var(--text); font-weight: 600; }
+  .card .num { font-family:'Oswald',sans-serif; color: var(--trackB); }
+
+  footer {
+    text-align: center; margin-top: 40px;
+    font-size: 0.66rem; color: var(--faint); letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 620px) {
+    header h1 { font-size: 1.45rem; }
+    .cards { grid-template-columns: 1fr; }
+    .track-head { flex-wrap: wrap; }
+    .track-head .when { margin-left: 0; }
+    .land div { min-width: 50%; flex: 1 1 50%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Moriyama Real Estate Project</div>
+    <h1>守山市 不動産プロジェクト</h1>
+    <div class="flow-line">
+      <b>解体</b><span class="arrow">→</span>
+      <b>分筆</b><span class="arrow">→</span>
+      <b>隣地取得</b><span class="arrow">→</span>
+      <b>合筆</b><span class="arrow">→</span>
+      <b>売却 / 妹へ譲渡</b>
+    </div>
+    <div class="meta-row">
+      <span><b>ver.3</b></span>
+      <span>完了目処 <b>2027年3月（解体）</b></span>
+      <span>長期プロジェクト（数年単位）</span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span><i style="background:#ff8f8f"></i>最優先 / 今すぐ</span>
+    <span><i style="background:#ffd56b"></i>近いうち</span>
+    <span><i style="background:#7cc4e0"></i>待機（条件待ち）</span>
+    <span><i style="background:#a8adc4"></i>将来（たられば）</span>
+    <span><i style="background:#7fdfa0"></i>一部完了</span>
+  </div>
+
+  <!-- ============ TRACK A ============ -->
+  <section class="track" style="--clr:var(--trackA);--clrdim:var(--trackA-dim);">
+    <div class="track-head">
+      <span class="tag">TRACK A</span>
+      <h2>解体プロジェクト</h2>
+      <span class="when">〜2027年3月</span>
+    </div>
+    <div class="note warn">⚠️ 老朽化・倒壊リスクあり。保険は当てにせず<b>早期解体が最大のリスクヘッジ</b>。補助金期限（10月末）から逆算して動く。</div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="node">A1</div>
+        <div class="step-body">
+          <h3>境界確認・書類整理 <span class="pill p-done">一部完了</span></h3>
+          <ul>
+            <li>杉本調査士へ連絡 → 2022年の測量資料が解体に使えるか確認・現地の石杭確認を依頼</li>
+            <li>同時に<b>私道設定費用の内訳・負担割合</b>も杉本調査士に確認（領収書・通帳より確実）</li>
+            <li>土地家屋調査資料8点はスキャン済み → Googleドライブ・NotebookLMに保管</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="node">A2</div>
+        <div class="step-body">
+          <h3>行政相談・補助金 <span class="pill p-now">最優先</span></h3>
+          <ul>
+            <li>守山市建築課へ電話（077-582-1139）→ 補助金要件・無料耐震診断を確認</li>
+            <li>木造住宅耐震対策除却補助金（最大60万円）<b>申請期限10月末・解体前に申請必須</b></li>
+            <li>申請時に必要な書類はその時点で改めて全部洗い出す</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="node">A3</div>
+        <div class="step-body">
+          <h3>解体業者 選定・着手 <span class="pill p-now">最優先</span></h3>
+          <ul>
+            <li>地元業者3社に相見積もり（アスベスト調査込み・滋賀県登録業者か確認）</li>
+            <li><b>補助金承認後に着手</b>（先に着手すると対象外になる場合あり・順番注意）</li>
+            <li>境界明示：石杭＋測量図で作業範囲を業者に説明。杉本調査士に<b>立会を打診</b>（費用確認の上で判断）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="node">A4</div>
+        <div class="step-body">
+          <h3>フェンス設置・跡地整理 <span class="pill p-soon">解体後すぐ</span></h3>
+          <p>離れは家族みんなが使ってきた大切な場所。小屋と構造上つながっているため泣く泣く一緒に解体 → 説明文言の誠意につながる。</p>
+          <ul>
+            <li>フェンスは<b>現状の庭範囲</b>に設置（約100万円）。隣地と通通にならないよう同時進行で手配</li>
+            <li>小屋・離れ跡地（将来売却エリア）は<b>正式境界線に杭＋ロープで明示</b>のみ</li>
+            <li>跡地に防草シート敷設（草刈り不要・撤去も簡単）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <div class="dtitle">▸ 土地のイメージ（解体後の配置）</div>
+      <div class="land">
+        <div class="l-neighbor"><span class="lbl">隣地側</span><span class="val">袋地</span></div>
+        <div class="l-stake"><span class="lbl">杭＋ロープ</span><span class="val">正式境界線</span></div>
+        <div class="l-empty"><span class="lbl">跡地</span><span class="val">将来売却エリア<br>（防草シート）</span></div>
+        <div class="l-fence"><span class="lbl">フェンス</span><span class="val">約100万</span></div>
+        <div class="l-garden"><span class="lbl">庭</span><span class="val">現状維持</span></div>
+        <div class="l-house"><span class="lbl">母屋</span><span class="val">せいご名義</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="connector">↓</div>
+
+  <!-- ============ TRACK B ============ -->
+  <section class="track" style="--clr:var(--trackB);--clrdim:var(--trackB-dim);">
+    <div class="track-head">
+      <span class="tag">TRACK B</span>
+      <h2>法的対応・名義整理</h2>
+      <span class="when">お盆〜</span>
+    </div>
+    <div class="note">📌 <b>名義の前提：</b>母屋（建物）＝せいご名義／土地（全部・私道含む）＝母名義。この名義のねじれが相続・分筆・売却すべてに関わる最重要ポイント。</div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="node">B1</div>
+        <div class="step-body">
+          <h3>法律相談（専門家） <span class="pill p-soon">お盆</span></h3>
+          <p>詳細は Excel「法律相談シート」参照。主な議題：</p>
+          <ul>
+            <li>2022年の屋根切断・再建築不可の経緯（議事録あり）と相続人からの責任追及リスク</li>
+            <li><b>名義のねじれ</b>（建物せいご・土地母）の整理方針</li>
+            <li>土地取得・分筆・合筆・売却・妹への譲渡の進め方／遺言書の準備</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="node">B2</div>
+        <div class="step-body">
+          <h3>登記簿・名義の把握 <span class="pill p-soon">近いうち</span></h3>
+          <ul>
+            <li>法務局で土地（母名義・私道含む）・隣地・裏の田んぼの登記簿謄本をまとめて取得（1筆数百円）</li>
+            <li>私道の通行権は、母存命中は<b>通行承諾書</b>で対応 → 相続時に名義統一が基本線</li>
+            <li>承諾書は<b>母が元気なうちに準備</b>（判断能力が必要なため）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="node">B3</div>
+        <div class="step-body">
+          <h3>遺言書の準備 <span class="pill p-wait">タイミング見て</span></h3>
+          <p>母の財産は<b>解体・フェンスに使う以外は老後資金として完全にキープ</b>。生前贈与・名義変更は急がず、遺言書で意思を残すのが一番シンプル＆低コスト。</p>
+        </div>
+      </div>
+    </div>
+    <div class="note">💡 母の財産見込み：貯金 約1,500万 −（解体300〜400万＋フェンス100万）≒ <b>残り約1,000万</b>。相続税の基礎控除（相続人2人なら4,200万）内に収まる見込みで、相続税の心配は薄い。</div>
+  </section>
+
+  <div class="connector">↓</div>
+
+  <!-- ============ TRACK C ============ -->
+  <section class="track" style="--clr:var(--trackC);--clrdim:var(--trackC-dim);">
+    <div class="track-head">
+      <span class="tag">TRACK C</span>
+      <h2>土地取得・整理</h2>
+      <span class="when">将来（Xデー後）</span>
+    </div>
+    <div class="note">⚪ ここから先は<b>隣地取得が実現したら</b>のプラン。今は知識武装と地盤固めの段階。</div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="node">C1</div>
+        <div class="step-body">
+          <h3>隣地（袋地）の取得 <span class="pill p-future">将来</span></h3>
+          <ul>
+            <li>隣人死後、相続人から取得を狙う → うちの私道が唯一の接道＝<b>うちだけが価値を出せる立場</b></li>
+            <li>裏の田んぼ（所有者不明・管理杜撰）も登記簿で所有者調査 → まとまればさらに大きく</li>
+            <li>農地が絡む場合は農地転用の許可が別途必要（時間がかかる論点）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="node">C2</div>
+        <div class="step-body">
+          <h3>分筆 → 贈与 → 合筆 <span class="pill p-future">将来</span></h3>
+          <p>合筆は名義人が同じでないとできない。正しい順序は：</p>
+          <ul>
+            <li><b>① 今の土地を分筆</b>（母屋部分と売却予定エリアを切り分け）← 全体プランの起点</li>
+            <li><b>② 売却エリアを母→せいごへ贈与</b>（相続時精算課税で税負担を最小化）</li>
+            <li><b>③ 取得した隣地と合筆</b>して一体の大きな土地に</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="connector">↓</div>
+
+  <!-- ============ TRACK D ============ -->
+  <section class="track" style="--clr:var(--trackD);--clrdim:var(--trackD-dim);">
+    <div class="track-head">
+      <span class="tag">TRACK D</span>
+      <h2>出口（売却・資金・妹へ）</h2>
+      <span class="when">将来</span>
+    </div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="node">D1</div>
+        <div class="step-body">
+          <h3>資金調達 <span class="pill p-future">取得確定後</span></h3>
+          <p>自己資金は投資（NISA）に回しているため、土地取得は借入が現実的。<b>親借入がコスト的に最有力</b>、銀行（滋賀銀行）は補完。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="money">
+      <table>
+        <tr><th>項目</th><th>親からの借入</th><th>銀行ローン（滋賀銀行）</th></tr>
+        <tr><td>金利（例:500万/5年）</td><td class="hi">約37万（年1.5%）</td><td>約75万〜（年2〜4%）</td></tr>
+        <tr><td>諸費用</td><td class="hi">ほぼゼロ</td><td>約15〜20万</td></tr>
+        <tr><td>審査</td><td class="hi">なし</td><td>あり（更地は渋い傾向）</td></tr>
+        <tr><td>合計コスト目安</td><td class="hi">約37万</td><td>約90〜100万</td></tr>
+      </table>
+    </div>
+    <div class="note">💡 親借入が <b>50〜60万ほど得</b>。借入→契約書・利息・返済記録をきちんと残せばデメリットは小さい。大変なのは出口（<b>5年超まで保有</b>して譲渡所得税を約20%に・売却時の確定申告）。</div>
+
+    <div class="steps" style="padding-top:4px;">
+      <div class="step">
+        <div class="node">D2</div>
+        <div class="step-body">
+          <h3>売却 ＋ 妹家族へ譲渡 <span class="pill p-future">将来</span></h3>
+          <p>采配はせいごが持つ。意図は<b>①見知らぬ隣人が住むリスクの回避 ②妹に実家の土地を残す</b>の両方。</p>
+          <ul>
+            <li>合筆した大きな土地のうち<b>メインを売却</b>（弁護士主導で直接交渉→仲介手数料ゼロを目指す）</li>
+            <li>母屋周辺の一定規模を<b>妹家族へ譲渡</b>。近居が理想、難しければ妹が売却もOK</li>
+            <li>譲渡の範囲・方法（みなし贈与・時価80%ルール等）は税理士と相談</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer cards ============ -->
+  <div class="cards">
+    <div class="card">
+      <h4>📁 保管済み資料（スキャン7点）</h4>
+      <ul>
+        <li><b>最終確定図面</b>（タマホーム）</li>
+        <li>公図写 / 求積図 / 建築台帳記載証明書</li>
+        <li>現状平面図 / 位置図 / 旧母屋写真資料</li>
+        <li>建物当別概要・建築物敷地調査書 → <b>補助金申請時に現物持参</b></li>
+        <li>保管先：Googleドライブ「守山市不動産プロジェクト」＋ NotebookLM</li>
+      </ul>
+    </div>
+    <div class="card contacts">
+      <h4>📇 連絡先・番号</h4>
+      <ul>
+        <li>守山市建築課　<span class="num">077-582-1139</span></li>
+        <li><b>杉本土地家屋調査士</b>（杉本智子）</li>
+        <li>TEL/FAX　<span class="num">078-48-4183</span></li>
+        <li>携帯　<span class="num">090-5127-8935</span></li>
+        <li>東近江市五個荘簗瀬町515-3（2022年境界確認担当）</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>守山市 不動産プロジェクト ロードマップ ver.3 ／ 詳細は Excel 各シート参照</footer>
+
+</div>
+</body>
+</html>
